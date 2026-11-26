@@ -1,1 +1,35 @@
-# F1
+# Pitwall Engineering
+
+**Engineer the car. Own the strategy.** An original Lang Systems browser game inspired by open-wheel Grand Prix engineering. No driving controls, accounts or backend required.
+
+Six fictional rounds, eleven setup controls, repeatable three-lap practice, sector comparison and setup recall, qualifying, nine AI rivals, autonomous racing, live tyre/fuel/battery monitoring, driver commands, scheduled pit service, changing weather, race debriefs and a persistent championship.
+
+## Play
+
+Read the circuit brief → run a baseline stint → adjust and compare → choose race-start tyres and fuel → commit & qualify → start race → Resume → prepare pit service and manage pace → review the debrief.
+
+New players: start on mediums, leave enough fuel for the displayed estimate plus a margin, and schedule a hard-tyre stop around halfway. At the wetter rounds, follow the forecast instead. This is a starting experiment, not an optimal setup.
+
+## Local development
+
+Requires Node.js 20+; no dependencies or build step.
+
+```sh
+npm run dev
+npm test
+```
+
+Open http://localhost:3000. The static game also runs directly on GitHub Pages under `/F1/`; all asset paths and the PWA scope are relative. ES modules require an HTTP server rather than opening the HTML with `file://`.
+
+`.github/workflows/pages.yml` tests then publishes only static app files to GitHub Pages. The repository must use GitHub Actions as its Pages source. No runtime credentials are used.
+
+## Notes
+
+- State is saved locally on this device/browser. A refresh resumes a race paused.
+- A new season replaces local progress after confirmation. Export race data for an analysis record; import is not supported in v1.
+- Installable PWA with offline app shell. Updates appear only when a new service worker is waiting; accepting an update saves first.
+- Offline support starts after the first successful online load. Clearing site storage removes saves.
+- Original fictional tracks, teams and graphics. Not an official or licensed Formula 1 product.
+- The model uses physical force relationships and authored game calibrations. It is not a hyper-realistic or validated F1 simulator.
+
+Read [research and sources](docs/RESEARCH.md), [model equations and limitations](docs/PHYSICS.md), [verification](docs/QA.md) and [future development](docs/ROADMAP.md).
