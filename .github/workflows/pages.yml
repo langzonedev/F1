@@ -22,7 +22,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site/docs
-          cp index.html style.css app.js sim.js ui-state.js sw.js icon.svg manifest.webmanifest _site/
+          cp index.html style.css app.js sim.js ui-state.js profiles.js sw.js icon.svg manifest.webmanifest _site/
           cp -R icons fonts _site/
           cp docs/RESEARCH.md docs/PHYSICS.md _site/docs/
           touch _site/.nojekyll

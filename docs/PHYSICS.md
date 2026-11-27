@@ -59,3 +59,11 @@ Autosave stores configuration, practice runs, qualifying, pending stop, in-fligh
 `npm test` exercises circuit distances/sector sums, physical sensitivity, fuel mass, wear/wet grip, pace and battery trade-offs, retirement, allowed pit changes and service accounting, dry-tyre penalty, deterministic save/resume, grid ordering, all six rounds and extreme setups. Browser QA is recorded separately in [QA.md](QA.md).
 
 Passing these tests establishes internal consistency and playable consequences. It does not validate the model as predictive of any real car or circuit.
+
+## Guided controls (v1.2)
+
+`profiles.js` maps circuit demands and a chosen package into the existing bounded engineering controls. These are authored circuit baselines, not optimiser outputs. All package/trim combinations are rounded to the real control increments. The five-step balance trim moves both wings together in 2-degree steps, with the same downforce/drag relationships used in Pro mode. Fuel includes a Push-pace allowance and a small reserve.
+
+Aggressive selects soft race-start tyres and sharper geometry; Conservative selects hard tyres, more cooling, a higher floor and slightly more fuel. Practice deliberately uses medium tyres in all modes to compare chassis tuning fairly; it does not pretend to measure the package's different race-start compound. The selected race-start tyre is applied at race creation. Changing mode does not itself apply a profile, modify the physics, or make rivals easier.
+
+Guided pit advice uses current surface water, wear, compound history and remaining laps. Preparing the advice only edits the draft. Schedule/Box remains a separate, explicit action. This advice has no knowledge of a hidden optimal setup and is not a race strategy optimiser.

@@ -81,3 +81,23 @@ Limits: viewport-based phone checks, not a physical phone installation. One impl
 ## Public upgrade correction — 1.1.1
 
 The first public upgrade check exposed stale HTTP-cached app assets being copied into the new worker's cache. The worker now installs assets with `cache: reload` and serves only its named release cache instead of searching across every cache. The PWA harness asserts reload requests; all 25 checks pass. This preserves the explicit Update available action and the v1 championship save key.
+
+# Guided packages — 1.2.0
+
+27 November 2026. Added Guided / Auto and Engineer / Pro controls on the same physical model. Existing setup is preserved on upgrade and labelled Custom until a package is explicitly chosen. Fresh games use a Balanced circuit package. Modes and profile identity persist with the existing championship schema.
+
+Automated checks: **30 passed**. Added coverage for all three packages and five trim steps on all six circuits, control limits and Push fuel allowance, circuit-dependent baselines, actual soft/hard tyre wear and pace trade-offs, the simplified aero trade-off, and non-mutating pit advice with current-weather/finish-window handling. Existing simulation, save/resume and PWA checks remain included.
+
+Browser checks in desktop/390px embedded phone preview:
+
+- Existing championship loads and survives the update.
+- Aggressive package values appear in Pro mode; returning to Guided leaves the same car intact.
+- Conservative applies hard race-start tyres, fuel allowance and cooling changes. The optional trim dial changes both wings through the bounded package range.
+- Three profile choices are visible together on a phone; selected benefit/cost is shown below them. Tuning details are optional.
+- Guided practice runs, baseline feedback and comparing a second stint; the full notebook remains available on demand.
+- Guided race preparation retains the chosen hard tyre and shows prepared fuel; qualifying commits the same settings.
+- Crew advice prepares a medium-tyre halfway stop as an unconfirmed draft. Scheduling is still explicit. Race running at 32× is exercised with the prepared stop.
+
+No real F1 telemetry calibration or independent user playtest is claimed. The next useful feedback is whether a beginner can explain a package choice and see its trade-off through practice and a race.
+
+The full guided browser race completed: grid P7 to finish P6, one confirmed stop, no compound penalty, 8 awarded points. Advancing to Port Azure retained Conservative and adapted starting fuel from 32.5kg to 25.5kg for the shorter lap. No individual setup controls were needed for that race.

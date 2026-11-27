@@ -58,3 +58,13 @@ Source: [Frontier — F1 Manager announcements on Steam](https://store.steampowe
 - Pit calls are explicit, cancellable and visible. Pending changes do not silently apply.
 - The handbook explains concepts where newcomers need them. Autosave and pause-on-hide support phone play.
 - Physics limitations are disclosed in the app and [PHYSICS.md](PHYSICS.md). No licensed logos, drivers, liveries or F1 branding assets are used.
+
+## Accessible engineering revision — 27 November 2026
+
+The camera Auto/Pro analogy informed the v1.2 design. Beginners choose a meaningful intent; experienced players inspect and adjust the same resulting car. The objective is decision-making rather than prior knowledge of units.
+
+Why not one ideal configuration? Teams build different cars, and the useful compromise changes with the circuit and driver. More wing loads the tyres for corners but adds drag; cooling and suspension also carry compromises. A single quick lap and a durable race stint can reward different choices. Winning includes the car, the driver, execution and development efficiency, rather than one secret slider combination.
+
+Sources: [Honda — car performance and driver-dependent setup](https://global.honda/en/F1/features/f1-explained/10/), [McLaren — testing different Monza downforce and suspension configurations](https://www.mclaren.com/racing/formula-1/2022/italian-grand-prix/engineering-room/), [F1 — factory development and resource efficiency](https://www.formula1.com/en/latest/article/the-f1-super-weapon-how-the-development-battle-between-the-formula-1.61VptA1Jm7nJ3jF0LdDXml).
+
+The game's profiles are original authored packages, not claims about actual team presets. Aggressive is not a guaranteed upgrade: its soft race-start tyres buy grip but spend tyre life. Conservative buys cooling, tyre duration and fuel margin at a peak-pace cost. Balanced is the suggested first experiment. The physical model remains unchanged.

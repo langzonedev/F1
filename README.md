@@ -4,6 +4,14 @@
 
 Six fictional rounds, eleven setup controls, repeatable three-lap practice, sector comparison and setup recall, qualifying, nine AI rivals, autonomous racing, live tyre/fuel/battery monitoring, driver commands, scheduled pit service, changing weather, race debriefs and a persistent championship.
 
+## Guided / Auto and Engineer / Pro — v1.2
+
+New players start in Guided mode. Choose Balanced, Aggressive or Conservative in Car setup; each package uses an authored baseline adapted to the circuit, with a stated benefit and cost. An optional five-step balance control trades straight speed against corner grip. Packages set actual car values and starting tyres, with fuel allowance for Push pace. They are starting experiments, not computed optima.
+
+Engineer mode exposes all individual controls on the same car and simulation. Changing mode alone does not change the setup. Existing saves retain their tuning as Custom; selecting a package explicitly replaces it. Qualifying still locks setup in both modes. Guided packages adapt for the next circuit; manually tuned setups stay Custom.
+
+Guided practice emphasises lap change and tyre life, with raw telemetry available on demand. Crew pit advice prepares a draft based on current water, wear and race progress; the player must still confirm the pit call. It does not predict the whole race or guarantee an optimal strategy. Neither mode changes rival strength or grants hidden performance bonuses.
+
 ## Interface / v1.1
 
 The screen shows one task at a time. Garage: Circuit, Car setup, Practice and Race prep. Pit wall: Live race, Pit stop, Driver, Weather, Telemetry and Radio. The debrief separates the summary, lap notebook, classification and championship.
