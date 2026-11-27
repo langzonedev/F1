@@ -4,6 +4,12 @@
 
 Six fictional rounds, eleven setup controls, repeatable three-lap practice, sector comparison and setup recall, qualifying, nine AI rivals, autonomous racing, live tyre/fuel/battery monitoring, driver commands, scheduled pit service, changing weather, race debriefs and a persistent championship.
 
+## Interface / v1.1
+
+The screen shows one task at a time. Garage: Circuit, Car setup, Practice and Race prep. Pit wall: Live race, Pit stop, Driver, Weather, Telemetry and Radio. The debrief separates the summary, lap notebook, classification and championship.
+
+Priority warnings stay above the workspace and link to the relevant controls. Routine radio stays in its own view. The race clock, pause/speed and current position stay available across race tasks. Confirmation actions are pinned to the selected task; long content scrolls inside that task. Setup explanations and tyre pressures expand on demand.
+
 ## Play
 
 Read the circuit brief → run a baseline stint → adjust and compare → choose race-start tyres and fuel → commit & qualify → start race → Resume → prepare pit service and manage pace → review the debrief.

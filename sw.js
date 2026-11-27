@@ -1,5 +1,5 @@
-const CACHE='pitwall-v1.0.2';
-const ASSETS=['./','./index.html','./style.css','./app.js','./sim.js','./icon.svg','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./docs/RESEARCH.md','./docs/PHYSICS.md','./fonts/fonts.css','./fonts/font-0.ttf','./fonts/font-1.ttf','./fonts/font-2.ttf','./fonts/font-3.ttf','./fonts/font-4.ttf','./fonts/font-5.ttf','./fonts/font-6.ttf','./fonts/font-7.ttf'];
+const CACHE='pitwall-v1.1.0';
+const ASSETS=['./','./index.html','./style.css','./app.js','./sim.js','./ui-state.js','./icon.svg','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./docs/RESEARCH.md','./docs/PHYSICS.md','./fonts/fonts.css','./fonts/font-0.ttf','./fonts/font-1.ttf','./fonts/font-2.ttf','./fonts/font-3.ttf','./fonts/font-4.ttf','./fonts/font-5.ttf','./fonts/font-6.ttf','./fonts/font-7.ttf'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pitwall-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});

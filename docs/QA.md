@@ -50,3 +50,30 @@ GitHub Actions tests and deploys the static app on pushes to main. Deployment ou
 ## Rollback
 
 Revert the implementation commit on main to restore the repository state. For future updates, increment the service-worker cache name. Keep the save schema compatible or provide an explicit migration; do not silently reset a running championship.
+
+# Interface overhaul — 1.1.0
+
+27 November 2026. Goal: show the requested task clearly, keep actionable warnings at the top, and remove the long combined dashboard.
+
+## Design changes
+
+- A fixed app frame with compact context/session navigation. Long content scrolls within the active task instead of moving the entire interface away.
+- Garage tasks: circuit, car setup, practice, race prep. Car systems have their own selection and optional explanations.
+- Race tasks: live race, pit stop, driver commands, weather, telemetry and radio. All six are visible as a two-row phone navigation.
+- Race lap, position, state, pause and speed remain visible while changing race tasks.
+- Priority alerts derive from current game state. Critical conditions precede warnings; routine log messages do not generate alarms. Each alert routes to the corresponding task; the all-alerts dialog pauses the race.
+- Fuel projection, worn tyres, high engine temperature, component health, wet/slick mismatch, low battery and missing compound deadlines have explicit routes. Resolved conditions clear automatically.
+- Pit confirmation actions stay pinned. The footer summarises the proposed tyre, wing trim, loss and target lap. New-set pressures are available on demand. Drafts survive task navigation; confirmed plans retain the existing save format.
+- Debrief tasks separate summary, lap data, classification and standings. Export, new season, season detail and help are in explicit secondary surfaces.
+- Routine confirmation messages use the status line rather than covering buttons.
+
+## Checks
+
+- 25 automated checks passed: the original 17 simulation/PWA checks plus eight presentation-state tests for priority ordering, routing, resolution, retired/finished states, pre-race fuel, resource projection and compound deadlines.
+- Desktop browser: existing v1 save loaded, garage/locked setup, live map, dedicated service/driver views and task navigation checked. No simulation engine changes.
+- Phone viewport (390px wide, 750px high): fresh weekend, setup adjustment, practice dispatch/results, race preparation, underfuel warning and its resolution, qualifying, race start, staged wing adjustment, switching between driver/pit without losing the draft and scheduling a stop.
+- Explicit test scenarios: multiple current warnings, all-alerts dialog, direct warning-to-control routing, driver Save command, completed race, lap notebook, classification, next round and game menu.
+- Existing-save and update behaviour exercised in local preview. A waiting app update was accepted and the ongoing championship remained available.
+- Footer summary, status-line feedback and two-row debrief navigation were added after the phone checks to address observed visibility issues. Public deployment checks are reported in the delivery response.
+
+Limits: viewport-based phone checks, not a physical phone installation. One implementation agent performed the checks; no independent human usability study is claimed.
