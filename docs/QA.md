@@ -77,3 +77,7 @@ Revert the implementation commit on main to restore the repository state. For fu
 - Footer summary, status-line feedback and two-row debrief navigation were added after the phone checks to address observed visibility issues. Public deployment checks are reported in the delivery response.
 
 Limits: viewport-based phone checks, not a physical phone installation. One implementation agent performed the checks; no independent human usability study is claimed.
+
+## Public upgrade correction — 1.1.1
+
+The first public upgrade check exposed stale HTTP-cached app assets being copied into the new worker's cache. The worker now installs assets with `cache: reload` and serves only its named release cache instead of searching across every cache. The PWA harness asserts reload requests; all 25 checks pass. This preserves the explicit Update available action and the v1 championship save key.
